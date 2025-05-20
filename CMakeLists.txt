@@ -22,10 +22,16 @@ include_directories(
     ${TGUI_DIR}/include
 )
 
-# 示例程序
+# TGUI示例程序
 add_executable(tgui_example
     src/TGUIWrapper.hpp
     src/GUI/UI/TGUIExample.cpp
+)
+
+# 布局系统示例程序
+add_executable(layout_example
+    src/GUI/Layout/BoundingBox.hpp
+    src/GUI/Layout/LayoutExample.cpp
 )
 
 # 链接库
@@ -36,21 +42,33 @@ target_link_libraries(tgui_example
     tgui
 )
 
+target_link_libraries(layout_example
+    sfml-graphics
+    sfml-window
+    sfml-system
+)
+
 # 设置编译选项
 if(MSVC)
     target_compile_options(tgui_example PRIVATE /W4)
+    target_compile_options(layout_example PRIVATE /W4)
 else()
     target_compile_options(tgui_example PRIVATE -Wall -Wextra -pedantic)
+    target_compile_options(layout_example PRIVATE -Wall -Wextra -pedantic)
 endif()
 
 # 安装指令
-install(TARGETS tgui_example
+install(TARGETS tgui_example layout_example
     RUNTIME DESTINATION bin
 )
 
 # 复制需要的资源文件
 file(COPY ${TGUI_DIR}/themes DESTINATION ${CMAKE_BINARY_DIR})
 
+# 创建资源目录
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/resources/fonts)
+
 # 添加测试
 enable_testing()
-add_test(NAME tgui_example_test COMMAND tgui_example) 
+add_test(NAME tgui_example_test COMMAND tgui_example)
+add_test(NAME layout_example_test COMMAND layout_example) 
