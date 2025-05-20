@@ -1,93 +1,93 @@
 # filepath: d:\CodeMaster\GitHub\Warehouse-sch\GUI\CMakeLists.txt
-cmake_minimum_required(VERSION 3.10)
-project(WarehouseSimulation VERSION 1.0)
+cmake_minimum_required(VERSION 3.15)
+project(WarehouseSimulation VERSION 1.0.0 LANGUAGES CXX)
 
 # 设置C++标准
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 查找SFML包
-find_package(SFML 2.6 COMPONENTS graphics window system REQUIRED)
+# 设置输出目录
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
-# 设置源文件
-set(SOURCES
-    main.cpp
-    MainWindow.cpp
-    SimulationView.cpp
-    TrackRenderer.cpp
-    VehicleRenderer.cpp
-    WarehouseRenderer.cpp
-    DeviceRenderer.cpp
-    StatusPanel.cpp
-    Toolbar.cpp
-    UIControls.cpp
-    IconGenerator.cpp
-    TaskList.cpp
-)
+# 设置MSYS2路径
+set(MSYS2_ROOT "C:/msys64/mingw64")
+set(SFML_ROOT "${MSYS2_ROOT}")
+set(SFML_INCLUDE_DIR "${SFML_ROOT}/include")
+set(SFML_LIBRARY_DIR "${SFML_ROOT}/lib")
 
-# 设置头文件
-set(HEADERS
-    MainWindow.hpp
-    SimulationView.hpp
-    TrackRenderer.hpp
-    VehicleRenderer.hpp
-    WarehouseRenderer.hpp
-    DeviceRenderer.hpp
-    DeviceState.hpp
-    WarehouseUtils.hpp
-    StatusPanel.hpp
-    Toolbar.hpp
-    UIControls.hpp
-    UIControlsHeader.hpp
-    SimObject.hpp
-    SimulationInterface.hpp
-    MockSimulationInterface.hpp
-    TestSimulationEngine.hpp
-    ConfigReader.hpp
-    TaskList.hpp
-    TaskListHeader.hpp
+# 设置GLEW路径
+set(GLEW_ROOT "${MSYS2_ROOT}")
+set(GLEW_INCLUDE_DIRS "${GLEW_ROOT}/include")
+set(GLEW_LIBRARIES "${GLEW_ROOT}/lib/libglew32.dll.a")
+
+# 设置GLM路径
+set(GLM_ROOT "${MSYS2_ROOT}")
+set(GLM_INCLUDE_DIRS "${GLM_ROOT}/include")
+
+# 设置MSYS2特定的编译器标志
+if(MSYS)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra")
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g")
+    set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3")
+endif()
+
+# 查找必要的包
+find_package(SFML 2.5 COMPONENTS graphics window system REQUIRED)
+find_package(OpenGL REQUIRED)
+find_package(GLEW REQUIRED)
+find_package(GLM REQUIRED)
+
+# 添加源文件
+file(GLOB_RECURSE SOURCES "src/*.cpp")
+
+# 添加头文件目录
+include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${OPENGL_INCLUDE_DIR}
+    ${GLEW_INCLUDE_DIRS}
+    ${GLM_INCLUDE_DIRS}
+    ${SFML_INCLUDE_DIR}
 )
 
 # 创建可执行文件
+add_executable(${PROJECT_NAME} ${SOURCES})
 
-# 创建主可执行文件
-add_executable(WarehouseSimulation ${SOURCES} ${HEADERS})
-target_link_libraries(WarehouseSimulation sfml-graphics sfml-window sfml-system)
-
-# 创建简化版可执行文件（使用main_simplified.cpp）
-add_executable(WarehouseSimulationSimple main_simplified.cpp ${HEADERS} 
-    SimulationView.cpp
-    TrackRenderer.cpp
-    VehicleRenderer.cpp
-    WarehouseRenderer.cpp
-    DeviceRenderer.cpp
-)
-target_link_libraries(WarehouseSimulationSimple sfml-graphics sfml-window sfml-system)
-
-# 包含目录
-target_include_directories(WarehouseSimulation PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-
-# 链接SFML库
-target_link_libraries(WarehouseSimulation PRIVATE sfml-graphics sfml-window sfml-system)
-
-# 资源文件复制
-add_custom_command(TARGET WarehouseSimulation POST_BUILD
-                   COMMAND ${CMAKE_COMMAND} -E copy_directory
-                   ${CMAKE_SOURCE_DIR}/resources $<TARGET_FILE_DIR:WarehouseSimulation>/resources)
-
-# 设置输出目录
-set_target_properties(WarehouseSimulation PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
+# 链接库
+target_link_libraries(${PROJECT_NAME}
+    ${SFML_LIBRARY_DIR}/sfml-graphics
+    ${SFML_LIBRARY_DIR}/sfml-window
+    ${SFML_LIBRARY_DIR}/sfml-system
+    ${OPENGL_LIBRARIES}
+    ${GLEW_LIBRARIES}
 )
 
-# 编译选项
-if(MSVC)
-    target_compile_options(WarehouseSimulation PRIVATE /W4)
-else()
-    target_compile_options(WarehouseSimulation PRIVATE -Wall -Wextra)
-endif()
+# 复制资源文件
+file(COPY ${CMAKE_SOURCE_DIR}/resources DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
 
-# 打印信息
-message(STATUS "SFML版本: ${SFML_VERSION}")
-message(STATUS "C++标准: ${CMAKE_CXX_STANDARD}")
-message(STATUS "编译器: ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
+# 复制DLL文件
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${GLEW_ROOT}/bin/glew32.dll"
+        $<TARGET_FILE_DIR:${PROJECT_NAME}>
+)
+
+# 添加编译选项
+target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra)
+
+# 设置调试信息
+set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g")
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3")
+
+# 安装目标
+install(TARGETS ${PROJECT_NAME}
+    RUNTIME DESTINATION bin
+)
+
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/resources
+    DESTINATION bin
+)
+
+# 启用测试
+enable_testing()

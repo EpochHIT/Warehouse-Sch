@@ -1,0 +1,3 @@
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\generate_textures.dir/objects.a
+G:\mingw64\bin\ar.exe qc CMakeFiles\generate_textures.dir/objects.a @CMakeFiles\generate_textures.dir\objects1.rsp
+G:\mingw64\bin\g++.exe -g -Wl,--whole-archive CMakeFiles\generate_textures.dir/objects.a -Wl,--no-whole-archive -o generate_textures.exe -Wl,--out-implib,libgenerate_textures.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\generate_textures.dir\linkLibs.rsp

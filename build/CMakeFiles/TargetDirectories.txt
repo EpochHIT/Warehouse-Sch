@@ -1,0 +1,8 @@
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build/CMakeFiles/WarehouseSimulation.dir
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build/CMakeFiles/test.dir
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build/CMakeFiles/edit_cache.dir
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build/CMakeFiles/rebuild_cache.dir
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build/CMakeFiles/list_install_components.dir
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build/CMakeFiles/install.dir
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build/CMakeFiles/install/local.dir
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build/CMakeFiles/install/strip.dir

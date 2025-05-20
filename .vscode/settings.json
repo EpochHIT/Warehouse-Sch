@@ -56,7 +56,15 @@
     "variant": "cpp",
     "cinttypes": "cpp",
     "map": "cpp",
-    "set": "cpp"
+    "set": "cpp",
+    "*.tcc": "cpp",
+    "condition_variable": "cpp",
+    "fstream": "cpp",
+    "mutex": "cpp",
+    "semaphore": "cpp",
+    "stop_token": "cpp",
+    "thread": "cpp"
   },
-  "C_Cpp.errorSquiggles": "disabled"
+  "C_Cpp.errorSquiggles": "disabled",
+  "cmake.sourceDirectory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI"
 }

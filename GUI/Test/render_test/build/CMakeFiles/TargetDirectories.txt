@@ -1,0 +1,3 @@
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/test/render_test/build/CMakeFiles/render_test.dir
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/test/render_test/build/CMakeFiles/edit_cache.dir
+D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/test/render_test/build/CMakeFiles/rebuild_cache.dir

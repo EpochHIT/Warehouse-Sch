@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20250520-0951-Experimental"
+	Name="(empty)"
+	Generator="ctest-4.0.1"
+	CompilerName=""
+	CompilerVersion=""
+	OSName="Windows"
+	Hostname="LAPTOP-MP8VV50B"
+	OSRelease=" Personal"
+	OSVersion=" (Build 26100)"
+	OSPlatform="AMD64"
+	Is64Bits="1"
+	VendorString="AuthenticAMD"
+	VendorID="Advanced Micro Devices"
+	FamilyID="15"
+	ModelID="0"
+	ModelName="AMD Ryzen 5 4600H with Radeon Graphics         "
+	ProcessorCacheSize="64"
+	NumberOfLogicalCPU="12"
+	NumberOfPhysicalCPU="6"
+	TotalVirtualMemory="30077"
+	TotalPhysicalMemory="15741"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="2994"
+	>
+	<Testing>
+		<StartDateTime>May 20 17:57 中国标准时间</StartDateTime>
+		<StartTestTime>1747735054</StartTestTime>
+		<TestList/>
+		<EndDateTime>May 20 17:57 中国标准时间</EndDateTime>
+		<EndTestTime>1747735054</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

@@ -1,0 +1,122 @@
+[
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\DeviceRenderer.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\DeviceRenderer.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/DeviceRenderer.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/DeviceRenderer.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\IconGenerator.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\IconGenerator.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/IconGenerator.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/IconGenerator.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\MainWindow.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\MainWindow.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/MainWindow.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/MainWindow.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\Model.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\Model.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/Model.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/Model.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\ModelGenerator.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\ModelGenerator.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/ModelGenerator.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/ModelGenerator.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\OpenGLRenderer.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\OpenGLRenderer.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/OpenGLRenderer.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/OpenGLRenderer.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\RealSimulationInterface.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\RealSimulationInterface.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/RealSimulationInterface.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/RealSimulationInterface.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\SimulationView.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\SimulationView.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/SimulationView.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/SimulationView.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\StatusPanel.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\StatusPanel.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/StatusPanel.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/StatusPanel.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\TaskList.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\TaskList.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/TaskList.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/TaskList.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\TextureGenerator.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\TextureGenerator.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/TextureGenerator.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/TextureGenerator.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\TextureManager.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\TextureManager.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/TextureManager.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/TextureManager.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\Toolbar.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\Toolbar.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/Toolbar.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/Toolbar.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\TrackRenderer.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\TrackRenderer.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/TrackRenderer.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/TrackRenderer.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\UIControls.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\UIControls.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/UIControls.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/UIControls.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\VehicleRenderer.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\VehicleRenderer.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/VehicleRenderer.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/VehicleRenderer.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\WarehouseRenderer.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\WarehouseRenderer.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/WarehouseRenderer.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/WarehouseRenderer.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\generate_textures.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\generate_textures.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/generate_textures.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/generate_textures.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\main.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\main.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/main.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/main.cpp.obj"
+},
+{
+  "directory": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/build",
+  "command": "G:\\mingw64\\bin\\g++.exe  @CMakeFiles/WarehouseSimulation.dir/includes_CXX.rsp -g -g -std=gnu++17 -Wall -Wextra -o CMakeFiles\\WarehouseSimulation.dir\\src\\main_simplified.cpp.obj -c D:\\CodeMaster\\GitHub\\C++SFML\\Warehouse-sch\\GUI\\src\\main_simplified.cpp",
+  "file": "D:/CodeMaster/GitHub/C++SFML/Warehouse-sch/GUI/src/main_simplified.cpp",
+  "output": "CMakeFiles/WarehouseSimulation.dir/src/main_simplified.cpp.obj"
+}
+]
