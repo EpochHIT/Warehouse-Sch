@@ -6,26 +6,26 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                         MainWindow (主窗口)                         │
+│                    test/main：SimpleDemoApp (主程序)                 │
 │  ┌─────────────────────────────────────────────────────────────┐   │
 │  │                    Toolbar (工具栏)                         │   │
 │  │ ┌──────┐ ┌────────┐ ┌─────────┐ ┌────────────┐ ┌─────────┐  │   │
 │  │ │播放控制│ │时间显示│ │速度控制│ │ 模式切换   │ │视图控制│  │   │
 │  │ └──────┘ └────────┘ └─────────┘ └────────────┘ └─────────┘  │   │
 │  └─────────────────────────────────────────────────────────────┘   │
-│  ┌─────────┐ ┌─────────────────────────┐ ┌─────────────────────┐   │
-│  │TaskList │ │   SimulationView        │ │   StatusPanel       │   │
-│  │View     │ │ ┌─────────────────────┐ │ │ ┌─────────────────┐ │   │
-│  │(左侧)   │ │ │  TrackRenderer      │ │ │ │ ObjectInspector │ │   │
-│  │         │ │ │  VehicleRenderer    │ │ │ │                 │ │   │
-│  │任务队列  │ │ │  WarehouseRenderer  │ │ │ │ 对象检查器      │ │   │
-│  │显示     │ │ └─────────────────────┘ │ │ └─────────────────┘ │   │
-│  └─────────┘ └─────────────────────────┘ │ ┌─────────────────┐ │   │
+│  ┌─────────┐  ┌─────────────────────────┐ ┌─────────────────────┐   │
+│  │VehicleInfo │ │   SimulationView        │ │   StatusPanel       │ │
+│  │Panel     │ │ ┌─────────────────────┐ │ │ ┌─────────────────┐ │   │
+│  │(左侧)   │   │ │  TrackRenderer      │ │ │ │ ObjectInspector │ │  │
+│  │         │  │ │  VehicleRenderer    │ │ │ │                 │ │   │
+│  │车辆状态  │  │ │  WarehouseRenderer  │ │ │ │ 对象检查器      │ │   │
+│  │显示     │  │ └─────────────────────┘ │ │ └─────────────────┘ │   │
+│  └─────────┘  └─────────────────────────┘ │ ┌─────────────────┐ │   │
 │                                          │ │ TaskListView    │ │   │
-│              ┌─────────────────────────┐ │ │                 │ │   │
-│              │  VehicleInfoPanel       │ │ │ 任务列表视图    │ │   │
-│              │  (车辆信息面板)          │ │ └─────────────────┘ │   │
-│              └─────────────────────────┘ └─────────────────────┘   │
+│  ┌─────────────────────────┐              │ │                 │ │   │
+│  │   团队信息               │             │ │ 任务列表视图    │ │   │
+│  │                         │              │ └─────────────────┘ │   │
+│  └─────────────────────────┘              └─────────────────────┘   │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -34,7 +34,7 @@
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                    应用层 (Application Layer)                │
-│                  MainWindow, Test Applications              │
+│                  test/main, SimpleDemoApp                   │
 ├─────────────────────────────────────────────────────────────┤
 │                    GUI组件层 (GUI Component Layer)           │
 │        Toolbar, StatusPanel, SimulationView, etc.          │
@@ -43,7 +43,7 @@
 │      TrackRenderer, VehicleRenderer, WarehouseRenderer     │
 ├─────────────────────────────────────────────────────────────┤
 │                   接口层 (Interface Layer)                   │
-│           SimulationInterface, MockSimulationInterface     │
+│                      SimulationInterface                   │
 ├─────────────────────────────────────────────────────────────┤
 │                   核心层 (Core Layer)                        │
 │             Vehicle, Device, Task, Logger, etc.            │
@@ -56,7 +56,6 @@
 
 ```
 include/gui/
-├── MainWindow.hpp                 # 主窗口类
 ├── SimulationView.hpp            # 仿真视图
 ├── Toolbar.hpp                   # 工具栏
 ├── StatusPanel.hpp               # 状态面板
@@ -68,25 +67,18 @@ include/gui/
 ├── VehicleRenderer.hpp           # 车辆渲染器
 ├── WarehouseRenderer.hpp         # 仓库渲染器
 ├── SimulationInterface.hpp       # 仿真接口
-├── MockSimulationInterface.hpp   # 模拟仿真接口
-├── RealBackendAdapter.hpp        # 真实后端适配器
 ├── WarehouseUtils.hpp            # 仓库工具
-├── WarehouseState.hpp            # 仓库状态
-├── VehicleState.hpp              # 车辆状态
-├── DeviceState.hpp               # 设备状态
 ├── SimObject.hpp                 # 仿真对象
-└── CoordinateUtils.hpp           # 坐标工具
+└── CoordinateUtils.hpp           # 坐标工具（未使用）
 ```
 
 ### 2.2 源文件结构
 
 ```
 src/gui/
-├── MainWindow.cpp                # 主窗口实现
 ├── SimulationView.cpp            # 仿真视图实现
 ├── Toolbar.cpp                   # 工具栏实现
 ├── StatusPanel.cpp               # 状态面板实现
-├── StatusPanel_new.cpp           # 新版状态面板
 ├── VehicleInfoPanel.cpp          # 车辆信息面板实现
 ├── TaskListView.cpp              # 任务列表视图实现
 ├── ObjectInspector.cpp           # 对象检查器实现
@@ -95,9 +87,7 @@ src/gui/
 ├── VehicleRenderer.cpp           # 车辆渲染器实现
 ├── WarehouseRenderer.cpp         # 仓库渲染器实现
 ├── MockSimulationInterface.cpp   # 模拟仿真接口实现
-├── RealBackendAdapter.cpp        # 真实后端适配器实现
-├── IconGenerator.cpp             # 图标生成器
-└── main.cpp                      # GUI主程序入口
+└── IconGenerator.cpp             # 图标生成器（未使用）
 ```
 
 ### 2.3 测试文件结构
@@ -121,49 +111,7 @@ test/
 
 ## 3. 核心组件详细分析
 
-### 3.1 MainWindow (主窗口) - `include/gui/MainWindow.hpp`
-
-#### 类定义
-
-```cpp
-class MainWindow : public sf::RenderWindow
-```
-
-#### 主要成员变量
-
-| 变量名                | 类型                                   | 作用                   | 位置              |
-| --------------------- | -------------------------------------- | ---------------------- | ----------------- |
-| `m_initialSize`       | `sf::Vector2u`                         | 初始窗口大小(1800x800) | MainWindow.hpp:26 |
-| `m_toolbarHeight`     | `const float`                          | 工具栏高度(30.0f)      | MainWindow.hpp:27 |
-| `m_simView`           | `std::unique_ptr<SimulationView>`      | 仿真视图组件           | MainWindow.hpp:29 |
-| `m_statusPanel`       | `std::unique_ptr<StatusPanel>`         | 状态面板组件           | MainWindow.hpp:30 |
-| `m_vehicleInfoPanel`  | `std::unique_ptr<VehicleInfoPanel>`    | 车辆信息面板           | MainWindow.hpp:31 |
-| `m_toolbar`           | `std::unique_ptr<Toolbar>`             | 工具栏组件             | MainWindow.hpp:32 |
-| `m_taskListViewLeft`  | `std::unique_ptr<TaskListView>`        | 左侧任务列表           | MainWindow.hpp:33 |
-| `m_globalFont`        | `sf::Font`                             | 全局字体               | MainWindow.hpp:35 |
-| `m_backgroundColor`   | `sf::Color`                            | 背景色(45,50,55)       | MainWindow.hpp:36 |
-| `m_simInterface`      | `std::shared_ptr<SimulationInterface>` | 仿真接口               | MainWindow.hpp:38 |
-| `m_selectedVehicleId` | `int`                                  | 选中车辆 ID            | MainWindow.hpp:42 |
-
-#### 主要成员函数
-
-| 函数名                | 返回类型 | 参数                                   | 作用                   |
-| --------------------- | -------- | -------------------------------------- | ---------------------- |
-| `initialize()`        | `void`   | `std::shared_ptr<SimulationInterface>` | 初始化窗口和所有子组件 |
-| `processEvent()`      | `void`   | `const sf::Event&`                     | 处理单个 SFML 事件     |
-| `renderFrame()`       | `void`   | 无                                     | 渲染单帧画面           |
-| `runEventLoop()`      | `void`   | 无                                     | 运行主事件循环         |
-| `handleSystemEvent()` | `void`   | `const sf::Event&`                     | 处理系统事件           |
-| `updateLayout()`      | `void`   | 无                                     | 更新窗口布局           |
-| `updateStatusPanel()` | `void`   | 无                                     | 更新状态面板数据       |
-
-#### 数据流向
-
-- **输入源**: SFML 事件系统、仿真接口回调
-- **输出目标**: 各子组件(Toolbar、StatusPanel 等)
-- **交互方式**: 事件分发、状态更新、布局管理
-
-### 3.2 SimulationView (仿真视图) - `include/gui/SimulationView.hpp`
+### 3.1 SimulationView (仿真视图) - `include/gui/SimulationView.hpp`
 
 #### 类定义
 
@@ -207,7 +155,7 @@ class SimulationView
 3. **车辆渲染**: VehicleRenderer 绘制车辆和状态
 4. **UI 叠加**: 绘制选择框、调试信息等
 
-### 3.3 Toolbar (工具栏) - `include/gui/Toolbar.hpp`
+### 3.2 Toolbar (工具栏) - `include/gui/Toolbar.hpp`
 
 #### 类定义
 
@@ -250,7 +198,7 @@ class Toolbar
 | `setPlayState()` | `void`   | `bool`                                  | 设置播放状态 |
 | `getSpeed()`     | `float`  | 无                                      | 获取当前速度 |
 
-### 3.4 StatusPanel (状态面板) - `include/gui/StatusPanel.hpp`
+### 3.3 StatusPanel (状态面板) - `include/gui/StatusPanel.hpp`
 
 #### 类定义
 
@@ -289,7 +237,7 @@ class StatusPanel
 | `setSelectedObject()` | `void`   | `const Vehicle*`           | 设置选中对象   |
 | `updateTasks()`       | `void`   | `const std::vector<Task>&` | 更新任务列表   |
 
-### 3.5 VehicleRenderer (车辆渲染器) - `include/gui/VehicleRenderer.hpp`
+### 3.4 VehicleRenderer (车辆渲染器) - `include/gui/VehicleRenderer.hpp`
 
 #### 类定义
 
@@ -325,7 +273,7 @@ class VehicleRenderer : public sf::Drawable, public sf::Transformable
 | `calculateVehicleColor()` | `sf::Color` | `const Vehicle&`                                              | 计算车辆颜色       |
 | `draw()`                  | `void`      | `sf::RenderTarget&, sf::RenderStates`                         | SFML 绘制接口      |
 
-### 3.6 TrackRenderer (轨道渲染器) - `include/gui/TrackRenderer.hpp`
+### 3.5 TrackRenderer (轨道渲染器) - `include/gui/TrackRenderer.hpp`
 
 #### 类定义
 
@@ -361,7 +309,7 @@ class TrackRenderer : public sf::Drawable, public sf::Transformable
 | `getTrackCenterLine()` | `std::vector<sf::Vector2f>` | 无                                    | 获取中心线    |
 | `draw()`               | `void`                      | `sf::RenderTarget&, sf::RenderStates` | SFML 绘制接口 |
 
-### 3.7 WarehouseRenderer (仓库渲染器) - `include/gui/WarehouseRenderer.hpp`
+### 3.6 WarehouseRenderer (仓库渲染器) - `include/gui/WarehouseRenderer.hpp`
 
 #### 类定义
 
@@ -407,72 +355,6 @@ struct WarehouseInterface {
 | `render()`             | `void`   | `sf::RenderTarget&`                   | 渲染仓库         |
 | `updateDeviceStates()` | `void`   | `const std::vector<DeviceBase*>&`     | 更新设备状态     |
 | `draw()`               | `void`   | `sf::RenderTarget&, sf::RenderStates` | SFML 绘制接口    |
-
-## 4. 接口层分析
-
-### 4.1 SimulationInterface (仿真接口) - `include/gui/SimulationInterface.hpp`
-
-#### 抽象基类定义
-
-```cpp
-class SimulationInterface
-```
-
-#### 主要数据结构
-
-```cpp
-struct SimulationState {
-    bool isRunning;          // 运行状态
-    float currentTime;       // 当前时间
-    float speed;             // 仿真速度
-    int totalVehicles;       // 车辆总数
-    int activeTasks;         // 活跃任务数
-};
-```
-
-#### 回调函数类型
-
-```cpp
-using StateUpdateCallback = std::function<void(const SimulationState&)>;
-using VehicleUpdateCallback = std::function<void(const std::vector<Vehicle*>&)>;
-using TaskUpdateCallback = std::function<void(const std::vector<Task>&)>;
-```
-
-#### 纯虚函数接口
-
-| 函数名                     | 返回类型                | 参数                  | 作用         |
-| -------------------------- | ----------------------- | --------------------- | ------------ |
-| `start()`                  | `void`                  | 无                    | 启动仿真     |
-| `pause()`                  | `void`                  | 无                    | 暂停仿真     |
-| `setSpeed()`               | `void`                  | `float`               | 设置仿真速度 |
-| `getVehicles()`            | `std::vector<Vehicle*>` | 无                    | 获取车辆列表 |
-| `getTasks()`               | `std::vector<Task>`     | 无                    | 获取任务列表 |
-| `setStateUpdateCallback()` | `void`                  | `StateUpdateCallback` | 设置状态回调 |
-
-### 4.2 MockSimulationInterface (模拟仿真接口) - `include/gui/MockSimulationInterface.hpp`
-
-#### 实现类定义
-
-```cpp
-class MockSimulationInterface : public SimulationInterface
-```
-
-#### 主要成员变量
-
-| 变量名            | 类型                                    | 作用         |
-| ----------------- | --------------------------------------- | ------------ |
-| `m_isRunning`     | `bool`                                  | 运行状态     |
-| `m_currentTime`   | `float`                                 | 当前仿真时间 |
-| `m_speed`         | `float`                                 | 仿真速度倍率 |
-| `m_vehicles`      | `std::vector<std::unique_ptr<Vehicle>>` | 车辆列表     |
-| `m_tasks`         | `std::vector<Task>`                     | 任务列表     |
-| `m_stateCallback` | `StateUpdateCallback`                   | 状态更新回调 |
-
-#### 模拟功能
-
-- **车辆运动模拟**: 基于物理参数的车辆移动
-- **任务生成**: 随机任务生成和分配
-- **状态回调**: 定期触发 GUI 更新
 
 ## 5. 测试架构分析
 
@@ -549,9 +431,9 @@ class SimpleDemoApp {
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Core Layer    │    │ Interface Layer │    │   GUI Layer     │
 │                 │    │                 │    │                 │
-│ Vehicle, Task,  │───▶│SimulationInterface│───▶│ MainWindow,     │
+│ Vehicle, Task,  │───▶│SimulationInterface│───▶│ SimpleDemoApp,  │
 │ Device, Logger  │    │MockSimulation   │    │ SimulationView  │
-│                 │    │RealBackend      │    │ StatusPanel     │
+│                 │    │                 │    │ StatusPanel     │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
          │                       │                       │
          │                       │                       │
@@ -567,7 +449,7 @@ class SimpleDemoApp {
 #### 6.2.1 自上而下 (Top-Down)
 
 ```
-MainWindow
+SimpleDemoApp
     │
     ├─ handleSystemEvent()
     │   │
@@ -585,16 +467,16 @@ MainWindow
 SimulationInterface
     │
     ├─ StateUpdateCallback
-    │   └─ MainWindow::onSimulationStateUpdate()
+    │   └─ SimpleDemoApp::onSimulationStateUpdate()
     │       └─ StatusPanel::updateStats()
     │
     ├─ VehicleUpdateCallback
-    │   └─ MainWindow::onVehicleStateUpdate()
+    │   └─ SimpleDemoApp::onVehicleStateUpdate()
     │       ├─ SimulationView::setVehicleData()
     │       └─ VehicleInfoPanel::setSelectedVehicle()
     │
     └─ TaskUpdateCallback
-        └─ MainWindow::onTaskUpdate()
+        └─ SimpleDemoApp::onTaskUpdate()
             └─ StatusPanel::updateTasks()
 ```
 
@@ -667,7 +549,7 @@ void MainWindow::updateStatusPanel() {
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                     MainWindow::renderFrame()               │
+│                   SimpleDemoApp::renderFrame()              │
 ├─────────────────────────────────────────────────────────────┤
 │ Background Rendering                                        │
 ├─────────────────────────────────────────────────────────────┤
@@ -785,7 +667,7 @@ window.setFramerateLimit(60);  // 限制到60FPS
 
 #### 11.1.2 分层架构
 
-- **清晰的分层**: Core、Interface、GUI 三层分离
+- **清晰的分层**: Core、SimpleDemoApp、GUI 三层分离
 - **责任分离**: 每层只关注自己的职责
 - **易于维护**: 修改一层不影响其他层
 
@@ -860,3 +742,21 @@ window.setFramerateLimit(60);  // 限制到60FPS
 - **并发支持**: 可以支持多线程渲染和计算
 
 这个 GUI 系统展现了现代软件工程的最佳实践，在功能完整性、性能效率、用户体验和代码质量方面都达到了较高的水准，为仓库调度仿真提供了强大而灵活的可视化界面。
+
+## 12. 弃用组件说明
+
+在项目开发过程中，以下组件曾被规划或实现，但由于架构调整或功能重复等原因被弃用：
+
+### 12.1 已弃用的文件
+
+#### 12.1.1 MainWindow 组件
+
+#### 12.1.2 RealBackendAdapter 组件
+
+#### 12.1.3 GUI 主程序入口
+
+### 12.2 未使用的工具文件
+
+#### 12.2.1 坐标工具
+
+#### 12.2.2 图标生成器
