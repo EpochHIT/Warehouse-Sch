@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- 
+    完整的CLIO + RealSense D435i启动文件
+    用于从RGBD和IMU数据获取TF信息
+  -->
+
+  <!-- 参数配置 -->
+  <arg name="camera_name" default="camera"/>
+  <arg name="serial_no" default=""/>
+  <arg name="use_rviz" default="false"/>
+  <arg name="publish_tf" default="true"/>
+  
+  <!-- ============================================ -->
+  <!-- 1. 启动RealSense D435i相机 -->
+  <!-- ============================================ -->
+  <include file="$(find realsense2_camera)/launch/rs_camera.launch">
+    <arg name="camera" value="$(arg camera_name)"/>
+    <arg name="serial_no" value="$(arg serial_no)"/>
+    
+    <!-- 启用所有传感器 -->
+    <arg name="enable_color" value="true"/>
+    <arg name="enable_depth" value="true"/>
+    <arg name="enable_infra1" value="false"/>
+    <arg name="enable_infra2" value="false"/>
+    <arg name="enable_gyro" value="true"/>
+    <arg name="enable_accel" value="true"/>
+    
+    <!-- 图像配置 -->
+    <arg name="color_width" value="640"/>
+    <arg name="color_height" value="480"/>
+    <arg name="color_fps" value="30"/>
+    <arg name="depth_width" value="640"/>
+    <arg name="depth_height" value="480"/>
+    <arg name="depth_fps" value="30"/>
+    
+    <!-- IMU配置 -->
+    <arg name="gyro_fps" value="200"/>
+    <arg name="accel_fps" value="200"/>
+    <arg name="unite_imu_method" value="linear_interpolation"/>
+    
+    <!-- 深度对齐到彩色图像 -->
+    <arg name="align_depth" value="true"/>
+    
+    <!-- 发布点云 -->
+    <arg name="filters" value="pointcloud"/>
+  </include>
+
+  <!-- ============================================ -->
+  <!-- 2. 加载CLIO参数 -->
+  <!-- ============================================ -->
+  <rosparam command="load" file="$(find clio_examples)/config/clio_params.yaml"/>
+
+  <!-- ============================================ -->
+  <!-- 3. 启动CLIO里程计节点 -->
+  <!-- ============================================ -->
+  <node name="clio_node" pkg="clio" type="clio_node" output="screen">
+    <!-- 重映射输入话题 -->
+    <remap from="~image" to="/$(arg camera_name)/color/image_raw"/>
+    <remap from="~depth" to="/$(arg camera_name)/aligned_depth_to_color/image_raw"/>
+    <remap from="~camera_info" to="/$(arg camera_name)/color/camera_info"/>
+    <remap from="~imu" to="/$(arg camera_name)/imu"/>
+    
+    <!-- 重映射输出话题 -->
+    <remap from="~odometry" to="/clio/odometry"/>
+    <remap from="~path" to="/clio/path"/>
+    
+    <!-- TF发布配置 -->
+    <param name="publish_tf" value="$(arg publish_tf)"/>
+    <param name="odom_frame" value="odom"/>
+    <param name="base_frame" value="base_link"/>
+    <param name="camera_frame" value="$(arg camera_name)_link"/>
+    
+    <!-- 算法参数 -->
+    <param name="use_imu" value="true"/>
+    <param name="max_features" value="1000"/>
+    <param name="min_tracked_features" value="100"/>
+    
+    <!-- 时间同步 -->
+    <param name="max_time_diff" value="0.05"/>  <!-- 50ms -->
+    <param name="sync_queue_size" value="10"/>
+  </node>
+
+  <!-- ============================================ -->
+  <!-- 4. TF发布节点（如果CLIO不直接发布TF） -->
+  <!-- ============================================ -->
+  <node name="clio_tf_publisher" pkg="clio_examples" type="tf_publisher_node.py" 
+        output="screen" unless="$(arg publish_tf)">
+    <param name="odometry_topic" value="/clio/odometry"/>
+    <param name="odom_frame" value="odom"/>
+    <param name="base_frame" value="base_link"/>
+  </node>
+
+  <!-- ============================================ -->
+  <!-- 5. 发布静态TF（相机和IMU外参） -->
+  <!-- ============================================ -->
+  <!-- 这些值需要通过Kalibr标定获得 -->
+  <!-- 格式: x y z qx qy qz qw parent child period_ms -->
+  
+  <!-- base_link到camera_link的变换 -->
+  <node pkg="tf" type="static_transform_publisher" 
+        name="base_to_camera_broadcaster"
+        args="0.0 0.0 0.1 0.0 0.0 0.0 1.0 base_link $(arg camera_name)_link 100"/>
+  
+  <!-- base_link到imu_link的变换 -->
+  <node pkg="tf" type="static_transform_publisher" 
+        name="base_to_imu_broadcaster"
+        args="0.0 0.0 0.05 0.0 0.0 0.0 1.0 base_link imu_link 100"/>
+
+  <!-- ============================================ -->
+  <!-- 6. 可选：启动RViz可视化 -->
+  <!-- ============================================ -->
+  <node name="rviz" pkg="rviz" type="rviz" 
+        args="-d $(find clio_examples)/rviz/clio.rviz" 
+        if="$(arg use_rviz)"/>
+
+  <!-- ============================================ -->
+  <!-- 7. 可选：TF诊断工具 -->
+  <!-- ============================================ -->
+  <node name="tf_diagnostics" pkg="clio_examples" type="tf_diagnostics.py" 
+        output="screen" launch-prefix="xterm -e">
+    <param name="check_interval" value="5.0"/>
+  </node>
+
+</launch>
